@@ -8,7 +8,7 @@ import {
   normalizeInput,
   validateAuraScenePlan,
 } from '../aura/scenePlan'
-import type { RenderQuality } from '../aura/types'
+import type { AuraFamily, RenderQuality } from '../aura/types'
 import { canRecordWebM, downloadPng, recordWebM } from '../export/media'
 import { AuraStage } from '../ui/AuraStage'
 import { Composer } from '../ui/Composer'
@@ -18,6 +18,17 @@ import { isBusy, type AppState } from './state'
 
 const SUPPORTS_RENDERING = Boolean(window.Worker) && isWebGlSupported()
 const UNSUPPORTED_MESSAGE = '이 경험에는 Web Worker와 WebGL을 지원하는 최신 브라우저가 필요합니다.'
+const AURA_FAMILY_LABELS: Record<AuraFamily, string> = {
+  lotus: '연꽃형',
+  crystal: '결정형',
+  nebula: '성운형',
+  ribbon: '유영형',
+}
+const DEVICE_LABELS: Record<ModelDevice, string> = {
+  webgpu: 'WebGPU',
+  wasm: 'WASM',
+  mock: '테스트 장치',
+}
 
 export function App() {
   const [input, setInput] = useState('')
@@ -74,7 +85,7 @@ export function App() {
       setState({ status: 'analyzing' })
       if (import.meta.env.MODE !== 'test' && !hasUsableCentroids()) {
         throw new Error(
-          '의미 centroid가 준비되지 않았습니다. pnpm generate:centroids를 실행해 주세요.',
+          '의미 기준점이 준비되지 않았습니다. pnpm generate:centroids를 실행해 주세요.',
         )
       }
       const mood = moodFromEmbedding(embedding)
@@ -160,15 +171,18 @@ export function App() {
 
   return (
     <main className="shell">
+      <a className="skip-link" href="#aura-maker">
+        오라 만들기로 바로가기
+      </a>
       <header className="masthead">
         <a className="wordmark" href="#top" aria-label="Aura Bloom 처음으로">
           Aura Bloom
         </a>
-        <p>Private by design · 브라우저 안에서만 피어납니다</p>
+        <p>처음부터 비공개로 설계 · 브라우저 안에서만 피어납니다</p>
       </header>
 
       <section className="intro" id="top" aria-labelledby="page-title">
-        <p className="eyebrow">Local semantic light sculpture</p>
+        <p className="eyebrow">로컬 의미 기반 빛 조각</p>
         <h1 id="page-title">
           한 문장이
           <br />
@@ -180,7 +194,7 @@ export function App() {
         </p>
       </section>
 
-      <section className="experience" aria-label="오라 만들기" aria-busy={busy}>
+      <section className="experience" id="aura-maker" aria-label="오라 만들기" aria-busy={busy}>
         <Composer
           input={input}
           busy={busy}
@@ -205,11 +219,11 @@ export function App() {
       {state.status === 'complete' && (
         <section className="result" aria-labelledby="result-title">
           <div>
-            <p className="eyebrow">Your deterministic aura</p>
+            <p className="eyebrow">문장에서 피어난 결정적 오라</p>
             <h2 id="result-title">{state.result.name}</h2>
             <p>
-              {state.result.plan.flower.family} · variation {state.result.plan.variation + 1} ·{' '}
-              {state.result.device.toUpperCase()}
+              형태 {AURA_FAMILY_LABELS[state.result.plan.flower.family]} · 변형{' '}
+              {state.result.plan.variation + 1} · {DEVICE_LABELS[state.result.device]}
             </p>
           </div>
           <ResultControls

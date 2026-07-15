@@ -1,4 +1,6 @@
-# Aura Bloom
+# Aura Bloom — 문장에서 피어나는 오라
+
+![검은 광물 배경에서 세이지와 황동빛으로 피어나는 Aura Bloom의 추상 오라](public/og/aura-bloom-og.jpg)
 
 짧은 문장을 브라우저 로컬 임베딩으로 읽고, 결정적인 유기적 3D 오라로 피워내는 privacy-first 시각 경험입니다.
 
@@ -41,7 +43,7 @@ pnpm check
 
 `pnpm check`는 lint, typecheck, unit, build, E2E를 순서대로 실행합니다. CI/E2E는 deterministic mock embedding adapter를 사용하므로 실제 모델을 다운로드하지 않습니다.
 
-## Semantic centroid 갱신
+## 의미 기준점 갱신
 
 모델과 revision은 `src/ai/semantic.ts` 및 `scripts/generate-centroids.mjs`에 고정되어 있습니다. anchor를 바꾼 경우에만 로컬에서 다시 생성합니다.
 
@@ -51,7 +53,7 @@ pnpm generate:centroids
 
 개발 script는 anchor에 `passage:` prefix를, 런타임 입력에는 `query:` prefix를 적용합니다. 생성된 384차원 centroid JSON은 재현성을 위해 commit합니다.
 
-## Self-improvement
+## 자가 개선
 
 중앙 control plane은 [okorion/self-improving-maintainer-bot](https://github.com/okorion/self-improving-maintainer-bot)입니다. 이 저장소에는 profile, eval, 문서, wrapper만 둡니다.
 

@@ -2,6 +2,14 @@
   "name": "aura-bloom",
   "private": true,
   "version": "1.0.0",
+  "description": "문장을 브라우저 로컬 모델로 해석해 결정적 3D 오라로 피워내는 개인정보 보호 중심 시각 경험",
+  "keywords": [
+    "로컬 AI",
+    "3D 오라",
+    "개인정보 보호",
+    "Three.js",
+    "WebGPU"
+  ],
   "type": "module",
   "packageManager": "pnpm@10.33.0",
   "scripts": {
