@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aura-bloom-overtura.vercel.app/sitemap.xml

@@ -1,7 +1,27 @@
 .shell {
   width: min(100%, var(--content-max));
   margin: 0 auto;
-  padding: var(--space-4) clamp(1rem, 3.6vw, 4.5rem) var(--space-5);
+  padding: max(var(--space-4), env(safe-area-inset-top))
+    max(clamp(1rem, 3.6vw, 4.5rem), env(safe-area-inset-right))
+    max(var(--space-5), env(safe-area-inset-bottom))
+    max(clamp(1rem, 3.6vw, 4.5rem), env(safe-area-inset-left));
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 20;
+  transform: translateY(-180%);
+  padding: 0.7rem 0.9rem;
+  color: var(--color-accent-ink);
+  background: var(--color-accent);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
 }
 
 .masthead {
@@ -127,7 +147,7 @@ footer p {
 .examples button,
 .button,
 .error-state button {
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding: 0.55rem 0.8rem;
   color: var(--color-text-muted);
   background: transparent;
@@ -147,7 +167,7 @@ footer p {
 }
 
 .generate-button {
-  min-height: 3.2rem;
+  min-height: 3.25rem;
   padding: 0.8rem 1rem;
   color: var(--color-accent-ink);
   background: var(--color-accent);
@@ -305,7 +325,7 @@ footer p {
 }
 
 .quality-control select {
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding: 0.45rem 1.9rem 0.45rem 0.7rem;
   background: var(--color-surface);
   border: 1px solid var(--color-line);
@@ -406,7 +426,7 @@ footer {
 
 @media (max-width: 620px) {
   .shell {
-    padding-inline: 1rem;
+    padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
   }
 
   .masthead p {
