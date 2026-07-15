@@ -194,7 +194,13 @@ export function App() {
         </p>
       </section>
 
-      <section className="experience" id="aura-maker" aria-label="오라 만들기" aria-busy={busy}>
+      <section
+        className="experience"
+        id="aura-maker"
+        aria-label="오라 만들기"
+        aria-busy={busy}
+        tabIndex={-1}
+      >
         <Composer
           input={input}
           busy={busy}
