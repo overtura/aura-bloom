@@ -1,0 +1,54 @@
+{
+  "name": "aura-bloom",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -b --pretty false",
+    "test": "vitest run tests/unit",
+    "test:ops": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/test-self-improvement.ps1",
+    "test:e2e": "playwright test",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm test:ops && pnpm build && pnpm test:e2e",
+    "generate:centroids": "node scripts/generate-centroids.mjs",
+    "improve": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/run-self-improvement.ps1",
+    "improve:normal": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/run-self-improvement.ps1 -Scale normal",
+    "improve:major": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/run-self-improvement.ps1 -Scale major",
+    "improve:dry": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/run-self-improvement.ps1 -DryRun"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.2.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "three": "^0.185.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^26.1.1",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.185.1",
+    "@vitejs/plugin-react": "^6.0.3",
+    "eslint": "^10.7.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.3",
+    "globals": "^17.7.0",
+    "prettier": "^3.9.5",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.64.0",
+    "vite": "^8.1.4",
+    "vitest": "^4.1.10"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "onnxruntime-node"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`deterministic scene planning > returns the same plan for the same input and variation 1`] = `
+{
+  "atmosphere": {
+    "bloomStrength": 0.67305,
+    "brightness": 0.725,
+    "palette": "violet",
+    "particleDensity": 0.76848,
+  },
+  "flower": {
+    "family": "nebula",
+    "openness": 0.8304,
+    "petalCount": 16,
+    "radius": 1.8287065912777558,
+    "sharpness": 0.3272,
+  },
+  "motion": {
+    "outwardFlow": 0.6498999999999999,
+    "pulse": 0.3416,
+    "rotation": 0.19704574902402236,
+    "speed": 0.3936,
+    "turbulence": 0.086,
+  },
+  "seed": 2333194272,
+  "variation": 2,
+}
+`;

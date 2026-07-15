@@ -1,0 +1,62 @@
+{
+  "repository": "overtura/aura-bloom",
+  "defaultBranch": "main",
+  "worktree": "targets/overtura/aura-bloom",
+  "scope": "mixed",
+  "improvementKind": "feat",
+  "changeScale": "major",
+  "docPaths": ["README.md", "DESIGN.md", "docs", "maintainer-bot"],
+  "evalsPath": "maintainer-bot/evals/docs_qa.jsonl",
+  "projectConcept": "문장을 브라우저 로컬 임베딩으로 해석하고 결정적인 유기적 3D 오라로 변환하는 privacy-first 시각 경험",
+  "goalDirectives": [
+    "Plan and implement one coherent, user-visible major vertical slice in the same run.",
+    "Consider one complete aura family, a large export experience, local-only history, adaptive quality, or a calibration studio.",
+    "Do not bundle unrelated features, add a backend, create a general framework, or fill the budget for its own sake.",
+    "Keep inference local and deterministic, and include tests plus real browser verification."
+  ],
+  "improvementFocus": [
+    "완결된 신규 aura family와 대응 motion/palette/quality",
+    "큰 export 경험 또는 로컬 전용 collection/history 흐름",
+    "기기 성능 적응형 렌더 품질의 큰 확장",
+    "semantic mapping과 시각 조합을 함께 다듬는 calibration studio"
+  ],
+  "avoidTopics": [
+    "범용 3D editor, node graph, plugin framework",
+    "backend, cloud gallery, login, account sync",
+    "서로 무관한 기능 묶음과 미래용 추상화"
+  ],
+  "verifyCommands": ["pnpm install --frozen-lockfile", "pnpm check"],
+  "allowPaths": [
+    "README.md",
+    "DESIGN.md",
+    "docs/**",
+    "maintainer-bot/evals/**",
+    "src/**",
+    "tests/**"
+  ],
+  "denyPaths": [
+    ".github/**",
+    ".env*",
+    ".npmrc",
+    "package.json",
+    "pnpm-lock.yaml",
+    "vite.config.*",
+    "vercel.json",
+    "playwright.config.*",
+    "tsconfig*.json",
+    "eslint.config.*",
+    "scripts/**",
+    "maintainer-bot/profiles/**",
+    "infra/**",
+    "terraform/**",
+    "k8s/**",
+    "migrations/**",
+    "**/auth/**",
+    "**/security/**",
+    "*.pem",
+    "*.key"
+  ],
+  "maxFiles": 28,
+  "maxLines": 2200,
+  "autoMerge": true
+}

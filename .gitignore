@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.vercel/
+playwright-report/
+test-results/
+coverage/
+output/
+.playwright-cli/
+maintainer-bot/local-state.json
+maintainer-bot/runs/
+*.log

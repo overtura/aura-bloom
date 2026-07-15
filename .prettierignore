@@ -1,0 +1,7 @@
+dist/
+node_modules/
+playwright-report/
+test-results/
+.playwright-cli/
+src/ai/centroids.json
+pnpm-lock.yaml

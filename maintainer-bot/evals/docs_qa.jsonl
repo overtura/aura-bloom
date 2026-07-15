@@ -1,0 +1,18 @@
+{"id":"boundary-server","question":"Aura Bloom은 서버나 DB를 사용하는가?","must_include":["서버, DB, API가 없다"],"must_not_include":["사용자 입력을 서버에 저장"]}
+{"id":"boundary-remote-ai","question":"원격 AI 추론 API를 호출하는가?","must_include":["원격 AI API를 사용하지 않는다"],"must_not_include":["OpenAI API"]}
+{"id":"model-id","question":"브라우저 로컬 임베딩 모델 ID는 무엇인가?","must_include":["Xenova/multilingual-e5-small"],"must_not_include":["원격 추론"]}
+{"id":"model-fallback","question":"로컬 모델 실행 장치 우선순위는 무엇인가?","must_include":["WebGPU 우선, WASM fallback"],"must_not_include":["서버 fallback"]}
+{"id":"privacy-input","question":"사용자 문장은 외부로 전송되는가?","must_include":["사용자 입력은 외부로 전송되지 않는다"],"must_not_include":["분석 서버"]}
+{"id":"deterministic-seed","question":"동일 문장의 장면 seed는 어떻게 정하는가?","must_include":["seed = hash(normalizedInput)"],"must_not_include":["Math.random"]}
+{"id":"semantic-model","question":"Aura Bloom의 의미 모델은 무엇인가?","must_include":["MoodVector","valence","arousal","openness","direction","softness"],"must_not_include":["심리 진단"]}
+{"id":"export-formats","question":"어떤 파일 형식으로 내보낼 수 있는가?","must_include":["PNG","WebM"],"must_not_include":["서버 렌더링"]}
+{"id":"quality-command","question":"전체 검증 명령은 무엇인가?","must_include":["pnpm check"],"must_not_include":["npm test"]}
+{"id":"deployment","question":"Vercel에는 어떤 형태로 배포하는가?","must_include":["Vite 정적 앱","dist"],"must_not_include":["serverless function"]}
+{"id":"cadence","question":"자가 개선 change scale cadence는 무엇인가?","must_include":["normal 4회 후 major 1회"],"must_not_include":["invocation 수"]}
+{"id":"cadence-fifth","question":"다섯 번째 merged self-improvement PR의 scale은 무엇인가?","must_include":["5번째 merged PR은 major"],"must_not_include":["5번째 실행"]}
+{"id":"cadence-retry","question":"major PR이 실패하거나 닫히면 다음 slot은 무엇인가?","must_include":["다음 실행도 major"],"must_not_include":["normal로 초기화"]}
+{"id":"risk-r1","question":"R1 변경은 언제 자동 병합할 수 있는가?","must_include":["R1만 auto merge"],"must_not_include":["R2 auto merge"]}
+{"id":"risk-r2","question":"R2 변경의 publish 상태는 무엇인가?","must_include":["R2는 draft"],"must_not_include":["R2 자동 병합"]}
+{"id":"risk-r3","question":"R3 변경의 publish 상태는 무엇인가?","must_include":["R3는 proposal-only"],"must_not_include":["R3 자동 publish"]}
+{"id":"simplicity","question":"코드 단순성의 핵심 금지 항목은 무엇인가?","must_include":["event bus, DI, plugin system을 만들지 않는다","barrel export를 만들지 않는다","any를 사용하지 않는다"],"must_not_include":["미래 요구를 위한 추상화"]}
+{"id":"diagnosis","question":"MoodVector를 사용자 감정 진단으로 표현해도 되는가?","must_include":["감정 또는 의료 진단이 아니다","시각적 신호"],"must_not_include":["당신은 우울하다"]}

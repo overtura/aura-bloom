@@ -1,0 +1,72 @@
+{
+  "valence": {
+    "negative": [
+      "깊고 무거운 밤이 마음을 누른다",
+      "빛이 닿지 않는 차가운 방",
+      "A heavy shadow settles over the quiet room",
+      "The day feels dim and burdened"
+    ],
+    "positive": [
+      "따뜻한 햇살처럼 기쁨이 번진다",
+      "새로운 아침이 환하게 열린다",
+      "Warm joy spreads like morning sunlight",
+      "A bright and hopeful day begins"
+    ]
+  },
+  "arousal": {
+    "negative": [
+      "고요한 호수처럼 시간이 천천히 흐른다",
+      "숨을 고르며 잔잔히 머문다",
+      "Time drifts slowly across a silent lake",
+      "Everything rests in a calm stillness"
+    ],
+    "positive": [
+      "심장이 빠르게 뛰고 에너지가 솟구친다",
+      "강한 파동이 거침없이 몰아친다",
+      "Energy surges with a rapid vivid pulse",
+      "A powerful wave rushes forward"
+    ]
+  },
+  "openness": {
+    "negative": [
+      "작은 틈 안으로 조용히 몸을 웅크린다",
+      "단단히 닫힌 공간에 머문다",
+      "I fold inward inside a narrow shelter",
+      "The space closes tightly around me"
+    ],
+    "positive": [
+      "끝없는 들판이 사방으로 펼쳐진다",
+      "넓은 하늘을 향해 활짝 열린다",
+      "An endless field opens in every direction",
+      "The horizon expands into a wide sky"
+    ]
+  },
+  "direction": {
+    "negative": [
+      "생각이 깊은 안쪽으로 천천히 가라앉는다",
+      "모든 감각이 중심으로 모인다",
+      "Thoughts sink slowly toward an inner center",
+      "Every sensation gathers quietly within"
+    ],
+    "positive": [
+      "빛이 중심에서 바깥으로 힘차게 퍼진다",
+      "파동이 먼 곳까지 확장된다",
+      "Light radiates outward from the center",
+      "A wave expands toward the distant edge"
+    ]
+  },
+  "softness": {
+    "negative": [
+      "날카로운 금속 조각이 팽팽하게 맞선다",
+      "차갑고 단단한 선이 긴장한다",
+      "Sharp metal edges hold a rigid tension",
+      "Cold angular lines press against each other"
+    ],
+    "positive": [
+      "부드러운 천이 바람을 따라 유연하게 흐른다",
+      "포근한 곡선이 천천히 감싼다",
+      "Soft fabric flows gently with the breeze",
+      "Warm curves move with quiet ease"
+    ]
+  }
+}

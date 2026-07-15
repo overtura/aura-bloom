@@ -1,0 +1,61 @@
+{
+  "repository": "overtura/aura-bloom",
+  "defaultBranch": "main",
+  "worktree": "targets/overtura/aura-bloom",
+  "scope": "mixed",
+  "improvementKind": "auto",
+  "changeScale": "normal",
+  "docPaths": ["README.md", "DESIGN.md", "docs", "maintainer-bot"],
+  "evalsPath": "maintainer-bot/evals/docs_qa.jsonl",
+  "projectConcept": "문장을 브라우저 로컬 임베딩으로 해석하고 결정적인 유기적 3D 오라로 변환하는 privacy-first 시각 경험",
+  "goalDirectives": [
+    "Choose the most valuable small or medium product improvement that is not a repeat of recent merged PRs.",
+    "Keep inference local, preserve deterministic output, and do not add a server, database, account, or remote AI API.",
+    "Prefer input/model UX, mobile accessibility, export stability, semantic calibration, or render cleanup."
+  ],
+  "improvementFocus": [
+    "입력과 모델 다운로드 상태의 명료성",
+    "모바일, 키보드, reduced-motion 접근성",
+    "PNG/WebM 안정성과 작은 시각 품질 개선",
+    "semantic calibration과 렌더 성능 정리"
+  ],
+  "avoidTopics": [
+    "범용 3D editor, node graph, plugin framework",
+    "backend, cloud gallery, login, account sync",
+    "최근 merged self-improvement PR과 같은 주제"
+  ],
+  "verifyCommands": ["pnpm install --frozen-lockfile", "pnpm check"],
+  "allowPaths": [
+    "README.md",
+    "DESIGN.md",
+    "docs/**",
+    "maintainer-bot/evals/**",
+    "src/**",
+    "tests/**"
+  ],
+  "denyPaths": [
+    ".github/**",
+    ".env*",
+    ".npmrc",
+    "package.json",
+    "pnpm-lock.yaml",
+    "vite.config.*",
+    "vercel.json",
+    "playwright.config.*",
+    "tsconfig*.json",
+    "eslint.config.*",
+    "scripts/**",
+    "maintainer-bot/profiles/**",
+    "infra/**",
+    "terraform/**",
+    "k8s/**",
+    "migrations/**",
+    "**/auth/**",
+    "**/security/**",
+    "*.pem",
+    "*.key"
+  ],
+  "maxFiles": 12,
+  "maxLines": 450,
+  "autoMerge": true
+}
