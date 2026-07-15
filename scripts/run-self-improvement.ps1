@@ -11,6 +11,7 @@ $ErrorActionPreference = "Stop"
 $ProjectRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot "..")).Path
 $Repository = "overtura/aura-bloom"
 $BranchPrefix = "codex/aura-bloom-improve"
+$PowerShellHost = if ($PSVersionTable.PSEdition -eq "Core") { "pwsh" } else { "powershell.exe" }
 . (Join-Path $PSScriptRoot "lib\cadence.ps1")
 
 function Get-MergedSelfImprovementCount {
@@ -20,7 +21,7 @@ function Get-MergedSelfImprovementCount {
   return @($items | Where-Object { $_.headRefName -like "$BranchPrefix*" }).Count
 }
 
-$botOutput = @(& powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "install-maintainer-profiles.ps1"))
+$botOutput = @(& $PowerShellHost -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "install-maintainer-profiles.ps1"))
 if ($LASTEXITCODE -ne 0) { throw "Failed to install maintainer profiles." }
 $BotHome = [string]($botOutput | Select-Object -Last 1)
 $mergedBefore = Get-MergedSelfImprovementCount
@@ -46,7 +47,7 @@ $arguments = @(
 if ($DryRun) { $arguments += "-DryRun" } else { $arguments += "-AutoMerge" }
 if ($AllowLocalPublisherAuth) { $arguments += "-AllowLocalPublisherAuth" }
 
-& powershell.exe @arguments
+& $PowerShellHost @arguments
 if ($LASTEXITCODE -ne 0) { throw "Central self-improvement loop failed with exit code $LASTEXITCODE." }
 
 $mergedAfter = Get-MergedSelfImprovementCount

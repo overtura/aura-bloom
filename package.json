@@ -13,14 +13,14 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc -b --pretty false",
     "test": "vitest run tests/unit",
-    "test:ops": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/test-self-improvement.ps1",
+    "test:ops": "node scripts/run-powershell.mjs scripts/test-self-improvement.ps1",
     "test:e2e": "playwright test",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm test:ops && pnpm build && pnpm test:e2e",
     "generate:centroids": "node scripts/generate-centroids.mjs",
-    "improve": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/run-self-improvement.ps1",
-    "improve:normal": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/run-self-improvement.ps1 -Scale normal",
-    "improve:major": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/run-self-improvement.ps1 -Scale major",
-    "improve:dry": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/run-self-improvement.ps1 -DryRun"
+    "improve": "node scripts/run-powershell.mjs scripts/run-self-improvement.ps1",
+    "improve:normal": "node scripts/run-powershell.mjs scripts/run-self-improvement.ps1 -Scale normal",
+    "improve:major": "node scripts/run-powershell.mjs scripts/run-self-improvement.ps1 -Scale major",
+    "improve:dry": "node scripts/run-powershell.mjs scripts/run-self-improvement.ps1 -DryRun"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.2.0",
