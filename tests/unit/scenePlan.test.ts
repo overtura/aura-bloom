@@ -45,6 +45,18 @@ describe('deterministic scene planning', () => {
     expect(second).not.toEqual(first)
   })
 
+  it.each([
+    ['lotus', { valence: 0, arousal: -0.8, openness: -0.2, direction: -0.5, softness: 0 }],
+    ['crystal', { valence: -0.2, arousal: 0.3, openness: 0, direction: 0, softness: -0.8 }],
+    ['nebula', { valence: 0.2, arousal: 0.2, openness: 0.8, direction: 0.6, softness: 0 }],
+    ['ribbon', { valence: 0.4, arousal: 0.2, openness: 0, direction: 0, softness: 0.8 }],
+  ] satisfies Array<[AuraScenePlan['flower']['family'], MoodVector]>)(
+    'selects the %s family from distinct visual signals',
+    (family, signals) => {
+      expect(createAuraScenePlan(`family-${family}`, signals).flower.family).toBe(family)
+    },
+  )
+
   it('normalizes incompatible values into a valid safe plan', () => {
     const invalid = {
       seed: Number.NaN,

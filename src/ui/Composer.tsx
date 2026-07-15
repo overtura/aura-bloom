@@ -1,10 +1,10 @@
 import { normalizeInput } from '../aura/scenePlan'
 
 const EXAMPLES = [
-  '비가 그친 새벽, 젖은 나뭇잎 사이로 빛이 번진다.',
-  '고요한 물결이 열린 수평선으로 은빛을 실어 나른다.',
-  '뜨거운 바람이 도시의 끝을 향해 빠르게 달린다.',
-  '작은 방 안에서 포근한 담요처럼 시간이 천천히 흐른다.',
+  { label: '연꽃', text: '고요한 호수에서 모든 빛이 중심으로 천천히 모인다.' },
+  { label: '결정', text: '차갑고 날카로운 금속 조각이 단단한 긴장 속에서 맞선다.' },
+  { label: '성운', text: '끝없는 하늘로 별빛의 파동이 사방으로 힘차게 펼쳐진다.' },
+  { label: '유영', text: '부드러운 비단이 따뜻한 바람을 따라 유연하게 흐른다.' },
 ]
 
 type ComposerProps = {
@@ -40,14 +40,14 @@ export function Composer({ input, busy, unsupported, onInput, onGenerate }: Comp
         <span id="aura-character-count">{input.length}/280자</span>
       </div>
       <div className="examples" aria-label="예제 문장">
-        {EXAMPLES.map((example, index) => (
+        {EXAMPLES.map((example) => (
           <button
             type="button"
-            key={example}
-            aria-label={`예제 ${index + 1}: ${example} 입력하기`}
-            onClick={() => onInput(example)}
+            key={example.label}
+            aria-label={`${example.label}형 예제: ${example.text} 입력하기`}
+            onClick={() => onInput(example.text)}
           >
-            예제 {index + 1}
+            {example.label}
           </button>
         ))}
       </div>

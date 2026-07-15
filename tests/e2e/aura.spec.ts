@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 
 async function createAura(page: Page) {
   await page.goto('/')
-  await page.getByRole('button', { name: '예제 1' }).click()
+  await page.getByRole('button', { name: '연꽃' }).click()
   await page.getByRole('button', { name: '오라 피우기' }).click()
   await expect(page.locator('.aura-canvas')).toBeVisible()
   await expect(page.getByRole('heading', { level: 2 })).toBeVisible()

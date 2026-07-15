@@ -60,6 +60,7 @@ export function AuraCanvas({
       aria-label={`${name} 3D 오라 장면`}
       data-seed={plan.seed}
       data-variation={plan.variation}
+      data-family={plan.flower.family}
     />
   )
 }

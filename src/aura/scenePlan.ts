@@ -36,11 +36,11 @@ function unit(value: number): number {
   return (clamp(value, -1, 1) + 1) / 2
 }
 
-function chooseFamily(mood: MoodVector, random: () => number): AuraFamily {
-  if (mood.softness < -0.42) return 'crystal'
-  if (mood.openness > 0.46 && mood.direction > 0.08) return 'nebula'
-  if (mood.softness > 0.45 && mood.arousal > -0.2) return 'ribbon'
-  return random() > 0.84 ? 'nebula' : 'lotus'
+function chooseFamily(mood: MoodVector): AuraFamily {
+  if (mood.softness <= -0.08) return 'crystal'
+  if (mood.openness + mood.direction >= 0.15) return 'nebula'
+  if (mood.softness >= 0.08 && mood.arousal >= -0.35) return 'ribbon'
+  return 'lotus'
 }
 
 function choosePalette(mood: MoodVector): AuraPalette {
@@ -56,7 +56,7 @@ export function createAuraScenePlan(input: string, mood: MoodVector, variation =
   const seed = hashText(normalized)
   const variationSeed = hashText(`${normalized}:${Math.max(0, Math.trunc(variation))}`)
   const random = createSeededRandom(variationSeed)
-  const family = chooseFamily(mood, random)
+  const family = chooseFamily(mood)
   const palette = choosePalette(mood)
   const plan: AuraScenePlan = {
     seed,
