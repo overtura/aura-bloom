@@ -5,6 +5,7 @@ async function createAura(page: Page) {
   await page.getByRole('button', { name: '연꽃' }).click()
   await page.getByRole('button', { name: '오라 피우기' }).click()
   await expect(page.locator('.aura-canvas')).toBeVisible()
+  await expect(page.locator('.aura-canvas')).toHaveAttribute('data-family', 'lotus')
   await expect(page.getByRole('heading', { level: 2 })).toBeVisible()
 }
 

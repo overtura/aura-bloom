@@ -17,6 +17,29 @@ const mood: MoodVector = {
   softness: 0.56,
 }
 
+const CURATED_MODEL_CASES = [
+  [
+    'lotus',
+    '고요한 호수에서 모든 빛이 중심으로 천천히 모인다.',
+    { valence: 0.0123, arousal: -0.0811, openness: 0.0865, direction: 0.0124, softness: 0.0302 },
+  ],
+  [
+    'crystal',
+    '차갑고 날카로운 금속 조각이 단단한 긴장 속에서 맞선다.',
+    { valence: -0.043, arousal: -0.0071, openness: 0.0224, direction: 0.0163, softness: -0.1203 },
+  ],
+  [
+    'nebula',
+    '끝없는 하늘로 별빛의 파동이 사방으로 힘차게 펼쳐진다.',
+    { valence: 0.0106, arousal: 0.0239, openness: 0.1213, direction: 0.0922, softness: 0.0123 },
+  ],
+  [
+    'ribbon',
+    '부드러운 비단이 따뜻한 바람을 따라 유연하게 흐른다.',
+    { valence: 0.0097, arousal: 0.0065, openness: 0.0143, direction: 0.0219, softness: 0.1143 },
+  ],
+] satisfies Array<[AuraScenePlan['flower']['family'], string, MoodVector]>
+
 describe('deterministic scene planning', () => {
   it('normalizes equivalent input and hashes it consistently', () => {
     expect(normalizeInput('  빛이\n  번진다  ')).toBe('빛이 번진다')
@@ -45,15 +68,13 @@ describe('deterministic scene planning', () => {
     expect(second).not.toEqual(first)
   })
 
-  it.each([
-    ['lotus', { valence: 0, arousal: -0.8, openness: -0.2, direction: -0.5, softness: 0 }],
-    ['crystal', { valence: -0.2, arousal: 0.3, openness: 0, direction: 0, softness: -0.8 }],
-    ['nebula', { valence: 0.2, arousal: 0.2, openness: 0.8, direction: 0.6, softness: 0 }],
-    ['ribbon', { valence: 0.4, arousal: 0.2, openness: 0, direction: 0, softness: 0.8 }],
-  ] satisfies Array<[AuraScenePlan['flower']['family'], MoodVector]>)(
-    'selects the %s family from distinct visual signals',
-    (family, signals) => {
-      expect(createAuraScenePlan(`family-${family}`, signals).flower.family).toBe(family)
+  it.each(CURATED_MODEL_CASES)(
+    'keeps the curated %s example in its family across variations',
+    (family, input, signals) => {
+      const families = [0, 1, 7].map(
+        (variation) => createAuraScenePlan(input, signals, variation).flower.family,
+      )
+      expect(families).toEqual([family, family, family])
     },
   )
 
